@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<title>M.iPrint — Portal de Sistemas</title>
+<style>
+:root {
+  --preto: #111827;
+  --cinza-900: #1F2937;
+  --cinza-800: #273244;
+  --cinza-700: #374151;
+  --cinza-500: #64748B;
+  --cinza-300: #CBD5E1;
+  --cinza-200: #E2E8F0;
+  --cinza-100: #F1F5F9;
+  --amarelo: #D97706;
+  --amarelo-claro: #FEF3C7;
+  --vermelho: #B91C1C;
+  --vermelho-hover: #991B1B;
+  --branco: #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+body {
+  background: var(--cinza-200);
+  color: var(--preto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: var(--preto);
+  color: var(--branco);
+  border-bottom: 4px solid var(--amarelo);
+  padding: 18px 16px;
+}
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: var(--branco);
+  border-radius: 8px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.brand h1 {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+}
+.brand h1 span { color: var(--vermelho); }
+.brand p {
+  font-size: 12px;
+  color: var(--amarelo-claro);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-top: 3px;
+}
+.badge-total {
+  background: var(--cinza-900);
+  border: 1px solid var(--amarelo);
+  color: var(--amarelo-claro);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 14px 28px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  padding: 11px 14px;
+  border: 1px solid var(--cinza-300);
+  border-radius: 10px;
+  background: var(--branco);
+  font-size: 14px;
+  color: var(--preto);
+  outline: none;
+}
+.search-box:focus { border-color: var(--amarelo); }
+
+.filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chip {
+  background: var(--cinza-900);
+  color: var(--branco);
+  border: 1px solid var(--cinza-700);
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip.active {
+  background: var(--amarelo);
+  color: var(--preto);
+  border-color: var(--amarelo-claro);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--branco);
+  border: 1px solid var(--cinza-300);
+  border-top: 5px solid var(--amarelo);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.08);
+}
+.card.vermelho { border-top-color: var(--vermelho); }
+.card.preto { border-top-color: var(--preto); }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.cat {
+  display: inline-block;
+  background: var(--amarelo-claro);
+  color: var(--preto);
+  border: 1px solid var(--amarelo);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.fav-btn {
+  background: var(--cinza-100);
+  color: var(--cinza-700);
+  border: 1px solid var(--cinza-300);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1;
+}
+.fav-btn.on {
+  background: var(--amarelo);
+  color: var(--preto);
+  border-color: var(--amarelo);
+}
+
+.card h2 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--preto);
+  line-height: 1.25;
+}
+.card p {
+  font-size: 13px;
+  color: var(--cinza-700);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.btn-open {
+  flex: 1;
+  background: var(--vermelho);
+  color: var(--branco);
+  text-decoration: none;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.btn-open:hover { background: var(--vermelho-hover); }
+
+.btn-copy {
+  background: var(--preto);
+  color: var(--amarelo-claro);
+  border: none;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.empty {
+  background: var(--branco);
+  border: 1px solid var(--cinza-300);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  color: var(--cinza-700);
+  font-weight: 700;
+  grid-column: 1 / -1;
+}
+
+footer {
+  background: var(--cinza-900);
+  color: var(--cinza-300);
+  text-align: center;
+  padding: 14px;
+  font-size: 12px;
+  border-top: 2px solid var(--cinza-700);
+}
+footer strong { color: var(--amarelo-claro); }
+
+@media (max-width: 600px) {
+  .brand h1 { font-size: 21px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img src="./icon-512.png" alt="Logo M.iPrint" class="brand-logo">
+      <div>
+        <h1>M.i<span>Print</span></h1>
+        <p>Central de Sistemas — Centro Educacional Professora Célia Cruz</p>
+      </div>
+    </div>
+    <div class="badge-total" id="contador">4 sistemas</div>
+  </div>
+</header>
+
+<main>
+  <div class="controls">
+    <input id="busca" class="search-box" type="search" placeholder="Buscar sistema..." oninput="renderizar()">
+    <div class="filters">
+      <button class="chip active" onclick="filtrar('todos', this)">Todos</button>
+      <button class="chip" onclick="filtrar('favoritos', this)">Favoritos</button>
+      <button class="chip" onclick="filtrar('Documentos', this)">Documentos</button>
+      <button class="chip" onclick="filtrar('Financeiro', this)">Financeiro</button>
+      <button class="chip" onclick="filtrar('Frequência', this)">Frequência</button>
+    </div>
+  </div>
+
+  <section id="grid" class="grid"></section>
+</main>
+
+<footer>
+  Portal <strong>M.iPrint</strong> • Acesso rápido para celular e computador
+</footer>
+
+<script>
+const SISTEMAS = [
+  {
+    id: 'declaracoes',
+    nome: 'Gerenciamento de Declarações',
+    categoria: 'Documentos',
+    cor: 'amarelo',
+    descricao: 'Emissão e gerenciamento de declarações escolares e certificados de conclusão.',
+    url: 'https://script.google.com/macros/s/AKfycbztbiEcjm0MGc-aveqaBGVHY9lL2ui2yF6hd22ri6retq82FZnsqiK0Ba50EZELrSjJHQ/exec'
+  },
+  {
+    id: 'banco-regulares',
+    nome: 'Banco de Dados / Carnê Regulares e Relações',
+    categoria: 'Financeiro',
+    cor: 'vermelho',
+    descricao: 'Base administrativa de alunos regulares, demografia, carnês, capas e relações em PDF.',
+    url: 'https://script.google.com/macros/s/AKfycbzgr8oMVN-O96n-Z9ip1h61yy9NVNsIbwpq4jHYRv8XAFC0SZXiTWVfPxqZeUf4Rxx7Ig/exec'
+  },
+  {
+    id: 'carne-cursos',
+    nome: 'Carnê dos Cursos',
+    categoria: 'Financeiro',
+    cor: 'preto',
+    descricao: 'Emissão e controle de carnês para os cursos técnicos e modalidades.',
+    url: 'https://script.google.com/macros/s/AKfycbw1jI2SV3HSWrLqmoNIJunUOV_WtlDRnt-2ZJsTOsxmNQ-aOthfaONlja7PPKC4l4Y/exec'
+  },
+  {
+    id: 'controle-ponto',
+    nome: 'Controle de Ponto',
+    categoria: 'Frequência',
+    cor: 'vermelho',
+    descricao: 'Registro de frequência e controle de ponto dos funcionários.',
+    url: 'https://script.google.com/macros/s/AKfycbztbiEcjm0MGc-aveqaBGVHY9lL2ui2yF6hd22ri6retq82FZnsqiK0Ba50EZELrSjJHQ/exec'
+  }
+];
+
+let filtroAtual = 'todos';
+let favoritos = [];
+try {
+  favoritos = JSON.parse(localStorage.getItem('miprint_favoritos') || '[]');
+} catch (e) {
+  favoritos = [];
+}
+
+function salvarFavoritos() {
+  try {
+    localStorage.setItem('miprint_favoritos', JSON.stringify(favoritos));
+  } catch (e) {}
+}
+
+function alternarFavorito(id) {
+  if (favoritos.includes(id)) {
+    favoritos = favoritos.filter(item => item !== id);
+  } else {
+    favoritos.push(id);
+  }
+  salvarFavoritos();
+  renderizar();
+}
+
+function filtrar(categoria, btn) {
+  filtroAtual = categoria;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderizar();
+}
+
+function copiarLink(url, btn) {
+  const textoOriginal = btn.textContent;
+  navigator.clipboard.writeText(url).then(() => {
+    btn.textContent = 'Copiado!';
+    setTimeout(() => btn.textContent = textoOriginal, 1500);
+  }).catch(() => {
+    prompt('Copie o link:', url);
+  });
+}
+
+function renderizar() {
+  const q = document.getElementById('busca').value.toLowerCase().trim();
+  const grid = document.getElementById('grid');
+
+  const lista = SISTEMAS.filter(s => {
+    const okFiltro =
+      filtroAtual === 'todos' ||
+      (filtroAtual === 'favoritos' && favoritos.includes(s.id)) ||
+      s.categoria === filtroAtual;
+    const texto = (s.nome + ' ' + s.categoria + ' ' + s.descricao).toLowerCase();
+    return okFiltro && (!q || texto.includes(q));
+  });
+
+  document.getElementById('contador').textContent =
+    lista.length === 1 ? '1 sistema' : lista.length + ' sistemas';
+
+  if (!lista.length) {
+    grid.innerHTML = '<div class="empty">Nenhum sistema encontrado para esse filtro.</div>';
+    return;
+  }
+
+  grid.innerHTML = lista.map(s => {
+    const isFav = favoritos.includes(s.id);
+    return `
+      <article class="card ${s.cor}">
+        <div class="card-top">
+          <span class="cat">${s.categoria}</span>
+          <button class="fav-btn ${isFav ? 'on' : ''}" onclick="alternarFavorito('${s.id}')" title="Favoritar">
+            ${isFav ? '★' : '☆'}
+          </button>
+        </div>
+        <h2>${s.nome}</h2>
+        <p>${s.descricao}</p>
+        <div class="card-actions">
+          <a class="btn-open" href="${s.url}" target="_blank" rel="noopener">Abrir Sistema</a>
+          <button class="btn-copy" onclick="copiarLink('${s.url}', this)">Copiar</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+renderizar();
+</script>
+</body>
+</html>
